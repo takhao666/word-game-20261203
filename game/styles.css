@@ -118,6 +118,7 @@ body {
   border-radius: 8px;
 }
 .chip-last { background: #ffb703; color: #3a2a00; }
+.chip-early { background: transparent; border: 2px dashed #c9b98f; color: #8a7a5c; }
 .chain-arrow { color: #b3541e; font-weight: bold; margin: 0 2px; }
 .next-letter { margin: 10px 0 0; font-size: 18px; }
 .big-letter {

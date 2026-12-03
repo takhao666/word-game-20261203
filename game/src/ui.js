@@ -46,10 +46,20 @@ export function feedbackText(game) {
   }
 }
 
-function chainHtml(game) {
-  return game.chain
+/** How many words of a long chain the chain box shows; older words collapse to a count. */
+export const MAX_CHAIN_SHOWN = 8;
+
+export function chainHtml(game) {
+  const chain = game.chain;
+  const shown = chain.length > MAX_CHAIN_SHOWN
+    ? chain.slice(chain.length - MAX_CHAIN_SHOWN)
+    : chain;
+  const prefix = chain.length > MAX_CHAIN_SHOWN
+    ? `<span class="chip chip-early">… ${chain.length - MAX_CHAIN_SHOWN} earlier</span><span class="chain-arrow">→</span>`
+    : '';
+  return prefix + shown
     .map((word, index) => {
-      const last = index === game.chain.length - 1;
+      const last = index === shown.length - 1;
       return `<span class="chip${last ? ' chip-last' : ''}">${word.toUpperCase()}</span>`;
     })
     .join('<span class="chain-arrow">→</span>');
